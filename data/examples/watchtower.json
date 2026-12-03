@@ -1,0 +1,318 @@
+{
+  "version": 1,
+  "meta": {
+    "name": "Watchtower",
+    "style": "oak and stone",
+    "notes": "Template fallback: square watchtower with a spiral stair, slit windows and crenellated roof.",
+    "author": "BlockSmith"
+  },
+  "size": [
+    9,
+    17,
+    9
+  ],
+  "palette": {
+    "foundation": "minecraft:stone_bricks",
+    "wall": "minecraft:oak_planks",
+    "floor": "minecraft:oak_planks",
+    "floor_alt": "minecraft:stripped_oak_log",
+    "frame": "minecraft:oak_log",
+    "roof": "minecraft:stone_bricks",
+    "glass": "minecraft:glass",
+    "door": "minecraft:oak_door",
+    "accent": "minecraft:stone_bricks",
+    "light": "minecraft:lantern",
+    "fence": "minecraft:oak_fence",
+    "gate": "minecraft:oak_fence_gate",
+    "stair": "minecraft:oak_stairs",
+    "bed": "minecraft:red_bed",
+    "soil": "minecraft:dirt",
+    "water": "minecraft:blue_stained_glass"
+  },
+  "components": [
+    {
+      "id": "foundation",
+      "phase": "foundation",
+      "ops": [
+        {
+          "op": "fill",
+          "block": "$foundation",
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            8,
+            0,
+            8
+          ],
+          "mode": "solid"
+        }
+      ]
+    },
+    {
+      "id": "walls",
+      "phase": "solid",
+      "ops": [
+        {
+          "op": "box",
+          "block": "$wall",
+          "from": [
+            0,
+            1,
+            0
+          ],
+          "to": [
+            8,
+            13,
+            8
+          ],
+          "hollow": true
+        },
+        {
+          "op": "column",
+          "block": "$frame",
+          "at": [
+            0,
+            1,
+            0
+          ],
+          "height": 13,
+          "base": "$foundation"
+        },
+        {
+          "op": "column",
+          "block": "$frame",
+          "at": [
+            8,
+            1,
+            0
+          ],
+          "height": 13,
+          "base": "$foundation"
+        },
+        {
+          "op": "column",
+          "block": "$frame",
+          "at": [
+            0,
+            1,
+            8
+          ],
+          "height": 13,
+          "base": "$foundation"
+        },
+        {
+          "op": "column",
+          "block": "$frame",
+          "at": [
+            8,
+            1,
+            8
+          ],
+          "height": 13,
+          "base": "$foundation"
+        }
+      ]
+    },
+    {
+      "id": "openings",
+      "phase": "attached",
+      "ops": [
+        {
+          "op": "door",
+          "block": "$door",
+          "at": [
+            4,
+            1,
+            8
+          ],
+          "facing": "south",
+          "hinge": "right",
+          "open": false
+        },
+        {
+          "op": "window_row",
+          "block": "$glass",
+          "from": [
+            2,
+            4,
+            8
+          ],
+          "to": [
+            6,
+            4,
+            8
+          ],
+          "spacing": 2,
+          "height": 1
+        },
+        {
+          "op": "window_row",
+          "block": "$glass",
+          "from": [
+            2,
+            8,
+            8
+          ],
+          "to": [
+            6,
+            8,
+            8
+          ],
+          "spacing": 2,
+          "height": 1
+        },
+        {
+          "op": "window_row",
+          "block": "$glass",
+          "from": [
+            2,
+            4,
+            0
+          ],
+          "to": [
+            6,
+            4,
+            0
+          ],
+          "spacing": 2,
+          "height": 1
+        },
+        {
+          "op": "window_row",
+          "block": "$glass",
+          "from": [
+            2,
+            8,
+            0
+          ],
+          "to": [
+            6,
+            8,
+            0
+          ],
+          "spacing": 2,
+          "height": 1
+        },
+        {
+          "op": "window_row",
+          "block": "$glass",
+          "from": [
+            0,
+            6,
+            2
+          ],
+          "to": [
+            0,
+            6,
+            6
+          ],
+          "spacing": 2,
+          "height": 1
+        },
+        {
+          "op": "window_row",
+          "block": "$glass",
+          "from": [
+            8,
+            6,
+            2
+          ],
+          "to": [
+            8,
+            6,
+            6
+          ],
+          "spacing": 2,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "id": "stairs",
+      "label": "Spiral stair",
+      "phase": "solid",
+      "ops": [
+        {
+          "op": "spiral_stairs",
+          "block": "$stair",
+          "center": [
+            4,
+            1,
+            4
+          ],
+          "radius": 2,
+          "height": 12,
+          "clockwise": true,
+          "pillar": "$frame"
+        },
+        {
+          "op": "fill",
+          "block": "$floor",
+          "from": [
+            1,
+            13,
+            1
+          ],
+          "to": [
+            7,
+            13,
+            7
+          ],
+          "mode": "solid"
+        }
+      ]
+    },
+    {
+      "id": "crenellations",
+      "phase": "solid",
+      "ops": [
+        {
+          "op": "battlements",
+          "block": "$accent",
+          "from": [
+            0,
+            13,
+            0
+          ],
+          "to": [
+            8,
+            13,
+            8
+          ],
+          "height": 2,
+          "spacing": 2
+        },
+        {
+          "op": "set",
+          "block": "$light",
+          "at": [
+            4,
+            14,
+            4
+          ]
+        },
+        {
+          "op": "set",
+          "block": "minecraft:chest[facing=north]",
+          "at": [
+            2,
+            1,
+            2
+          ]
+        },
+        {
+          "op": "set",
+          "block": "minecraft:crafting_table",
+          "at": [
+            2,
+            1,
+            3
+          ]
+        }
+      ]
+    }
+  ]
+}

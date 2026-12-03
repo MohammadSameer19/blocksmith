@@ -1,0 +1,135 @@
+{
+  "woodFamilies": {
+    "oak": { "darkness": 0.35, "warmth": 0.7 },
+    "spruce": { "darkness": 0.55, "warmth": 0.4 },
+    "birch": { "darkness": 0.2, "warmth": 0.6 },
+    "jungle": { "darkness": 0.5, "warmth": 0.8 },
+    "acacia": { "darkness": 0.45, "warmth": 0.95 },
+    "dark_oak": { "darkness": 0.8, "warmth": 0.5 },
+    "mangrove": { "darkness": 0.6, "warmth": 0.85 },
+    "cherry": { "darkness": 0.3, "warmth": 0.9 },
+    "bamboo": { "darkness": 0.3, "warmth": 0.75 },
+    "crimson": { "darkness": 0.7, "warmth": 1.0 },
+    "warped": { "darkness": 0.5, "warmth": 0.0 },
+    "pale_oak": { "darkness": 0.15, "warmth": 0.5 }
+  },
+  "woodParts": [
+    "planks",
+    "log",
+    "wood",
+    "stairs",
+    "slab",
+    "fence",
+    "fence_gate",
+    "door",
+    "trapdoor",
+    "button",
+    "pressure_plate",
+    "sign",
+    "hanging_sign"
+  ],
+  "colorFamilies": {
+    "wool": { "suffix": "_wool", "base": "wool" },
+    "carpet": { "suffix": "_carpet", "base": "carpet" },
+    "concrete": { "suffix": "_concrete", "base": "concrete" },
+    "concrete_powder": { "suffix": "_concrete_powder", "base": "concrete_powder" },
+    "terracotta": { "suffix": "_terracotta", "base": "terracotta" },
+    "stained_glass": { "suffix": "_stained_glass", "base": "stained_glass" },
+    "stained_glass_pane": { "suffix": "_stained_glass_pane", "base": "stained_glass_pane" },
+    "bed": { "suffix": "_bed", "base": "bed" },
+    "banner": { "suffix": "_banner", "base": "banner" },
+    "candle": { "suffix": "_candle", "base": "candle" },
+    "shulker_box": { "suffix": "_shulker_box", "base": "shulker_box" }
+  },
+  "colors": [
+    "white",
+    "light_gray",
+    "gray",
+    "black",
+    "brown",
+    "red",
+    "orange",
+    "yellow",
+    "lime",
+    "green",
+    "cyan",
+    "light_blue",
+    "blue",
+    "purple",
+    "magenta",
+    "pink"
+  ],
+  "colorTones": {
+    "white": { "darkness": 0.05, "warmth": 0.5 },
+    "light_gray": { "darkness": 0.25, "warmth": 0.5 },
+    "gray": { "darkness": 0.5, "warmth": 0.5 },
+    "black": { "darkness": 0.95, "warmth": 0.5 },
+    "brown": { "darkness": 0.65, "warmth": 0.9 },
+    "red": { "darkness": 0.5, "warmth": 1.0 },
+    "orange": { "darkness": 0.45, "warmth": 1.0 },
+    "yellow": { "darkness": 0.3, "warmth": 0.95 },
+    "lime": { "darkness": 0.35, "warmth": 0.7 },
+    "green": { "darkness": 0.55, "warmth": 0.6 },
+    "cyan": { "darkness": 0.45, "warmth": 0.2 },
+    "light_blue": { "darkness": 0.3, "warmth": 0.2 },
+    "blue": { "darkness": 0.6, "warmth": 0.1 },
+    "purple": { "darkness": 0.55, "warmth": 0.4 },
+    "magenta": { "darkness": 0.5, "warmth": 0.8 },
+    "pink": { "darkness": 0.25, "warmth": 0.85 }
+  },
+  "stoneGroups": {
+    "stone": [
+      "cobblestone",
+      "stone",
+      "stone_bricks",
+      "smooth_stone",
+      "mossy_cobblestone",
+      "mossy_stone_bricks",
+      "cracked_stone_bricks",
+      "chiseled_stone_bricks"
+    ],
+    "deepslate": [
+      "deepslate",
+      "cobbled_deepslate",
+      "polished_deepslate",
+      "deepslate_bricks",
+      "deepslate_tiles",
+      "cracked_deepslate_bricks",
+      "cracked_deepslate_tiles",
+      "chiseled_deepslate"
+    ],
+    "blackstone": [
+      "blackstone",
+      "polished_blackstone",
+      "polished_blackstone_bricks",
+      "chiseled_polished_blackstone",
+      "gilded_blackstone"
+    ],
+    "sandstone": ["sandstone", "cut_sandstone", "chiseled_sandstone", "smooth_sandstone"],
+    "brick": ["bricks", "mud_bricks", "nether_bricks", "red_nether_bricks"],
+    "quartz": ["quartz_block", "chiseled_quartz_block", "quartz_bricks", "smooth_quartz"],
+    "prismarine": [
+      "prismarine",
+      "prismarine_bricks",
+      "dark_prismarine"
+    ]
+  },
+  "stoneTones": {
+    "stone": { "darkness": 0.45, "warmth": 0.5 },
+    "deepslate": { "darkness": 0.7, "warmth": 0.4 },
+    "blackstone": { "darkness": 0.85, "warmth": 0.45 },
+    "sandstone": { "darkness": 0.25, "warmth": 0.9 },
+    "brick": { "darkness": 0.55, "warmth": 0.9 },
+    "quartz": { "darkness": 0.08, "warmth": 0.7 },
+    "prismarine": { "darkness": 0.5, "warmth": 0.3 }
+  },
+  "rolePreferences": {
+    "wall": ["stone_bricks", "deepslate_bricks", "cobblestone", "bricks", "stone", "prismarine_bricks"],
+    "base": ["cobblestone", "deepslate", "stone", "blackstone"],
+    "floor": ["oak_planks", "spruce_planks", "stone_bricks", "smooth_stone", "dark_oak_planks"],
+    "roof": ["dark_oak_stairs", "spruce_stairs", "deepslate_tiles", "bricks", "copper_stairs"],
+    "light": ["lantern", "torch", "soul_lantern", "glowstone", "sea_lantern"],
+    "glass": ["glass", "glass_pane", "light_gray_stained_glass"],
+    "accent": ["spruce_planks", "dark_oak_planks", "stripped_oak_wood", "bricks"]
+  }
+}

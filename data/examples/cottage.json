@@ -1,0 +1,381 @@
+{
+  "version": 1,
+  "meta": {
+    "name": "Cottage",
+    "style": "oak and stone",
+    "notes": "Template fallback: timber-framed cottage with a gable roof, chimney, flower boxes and a lit interior.",
+    "author": "BlockSmith"
+  },
+  "size": [
+    11,
+    10,
+    9
+  ],
+  "terrain": {
+    "mode": "flatten",
+    "foundationDepth": 3
+  },
+  "palette": {
+    "foundation": "minecraft:stone_bricks",
+    "wall": "minecraft:oak_planks",
+    "floor": "minecraft:oak_planks",
+    "floor_alt": "minecraft:stripped_oak_log",
+    "frame": "minecraft:oak_log",
+    "roof": "minecraft:stone_bricks",
+    "glass": "minecraft:glass",
+    "door": "minecraft:oak_door",
+    "accent": "minecraft:stone_bricks",
+    "light": "minecraft:lantern",
+    "fence": "minecraft:oak_fence",
+    "gate": "minecraft:oak_fence_gate",
+    "stair": "minecraft:oak_stairs",
+    "bed": "minecraft:red_bed",
+    "soil": "minecraft:dirt",
+    "water": "minecraft:blue_stained_glass"
+  },
+  "components": [
+    {
+      "id": "foundation",
+      "label": "Stone footing",
+      "phase": "foundation",
+      "ops": [
+        {
+          "op": "fill",
+          "block": "$foundation",
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            10,
+            0,
+            8
+          ],
+          "mode": "solid"
+        }
+      ]
+    },
+    {
+      "id": "floor",
+      "label": "Interior floor",
+      "phase": "solid",
+      "ops": [
+        {
+          "op": "floor_pattern",
+          "blocks": [
+            "$floor",
+            "$floor_alt"
+          ],
+          "from": [
+            1,
+            0,
+            1
+          ],
+          "to": [
+            9,
+            0,
+            7
+          ],
+          "pattern": "checker",
+          "axis": "x"
+        }
+      ]
+    },
+    {
+      "id": "walls",
+      "label": "Timber walls",
+      "phase": "solid",
+      "ops": [
+        {
+          "op": "box",
+          "block": "$wall",
+          "from": [
+            0,
+            1,
+            0
+          ],
+          "to": [
+            10,
+            4,
+            8
+          ],
+          "hollow": true
+        },
+        {
+          "op": "column",
+          "block": "$frame",
+          "at": [
+            0,
+            1,
+            0
+          ],
+          "height": 4,
+          "base": "$foundation"
+        },
+        {
+          "op": "column",
+          "block": "$frame",
+          "at": [
+            10,
+            1,
+            0
+          ],
+          "height": 4,
+          "base": "$foundation"
+        },
+        {
+          "op": "column",
+          "block": "$frame",
+          "at": [
+            0,
+            1,
+            8
+          ],
+          "height": 4,
+          "base": "$foundation"
+        },
+        {
+          "op": "column",
+          "block": "$frame",
+          "at": [
+            10,
+            1,
+            8
+          ],
+          "height": 4,
+          "base": "$foundation"
+        },
+        {
+          "op": "column",
+          "block": "$frame",
+          "at": [
+            5,
+            1,
+            0
+          ],
+          "height": 4,
+          "base": "$foundation"
+        },
+        {
+          "op": "column",
+          "block": "$frame",
+          "at": [
+            5,
+            1,
+            8
+          ],
+          "height": 4,
+          "base": "$foundation"
+        }
+      ]
+    },
+    {
+      "id": "openings",
+      "label": "Door and windows",
+      "phase": "attached",
+      "ops": [
+        {
+          "op": "door",
+          "block": "$door",
+          "at": [
+            5,
+            1,
+            8
+          ],
+          "facing": "south",
+          "hinge": "left",
+          "open": false
+        },
+        {
+          "op": "window_row",
+          "block": "$glass",
+          "from": [
+            2,
+            3,
+            8
+          ],
+          "to": [
+            8,
+            3,
+            8
+          ],
+          "spacing": 3,
+          "height": 1
+        },
+        {
+          "op": "window_row",
+          "block": "$glass",
+          "from": [
+            2,
+            3,
+            0
+          ],
+          "to": [
+            8,
+            3,
+            0
+          ],
+          "spacing": 3,
+          "height": 1
+        },
+        {
+          "op": "window_row",
+          "block": "$glass",
+          "from": [
+            0,
+            3,
+            2
+          ],
+          "to": [
+            0,
+            3,
+            6
+          ],
+          "spacing": 2,
+          "height": 1
+        },
+        {
+          "op": "window_row",
+          "block": "$glass",
+          "from": [
+            10,
+            3,
+            2
+          ],
+          "to": [
+            10,
+            3,
+            6
+          ],
+          "spacing": 2,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "id": "roof",
+      "label": "Gable roof and chimney",
+      "phase": "solid",
+      "ops": [
+        {
+          "op": "gable_roof",
+          "block": "$roof",
+          "from": [
+            1,
+            5,
+            1
+          ],
+          "to": [
+            9,
+            5,
+            7
+          ],
+          "axis": "x",
+          "overhang": 1,
+          "hollow": false
+        },
+        {
+          "op": "chimney",
+          "block": "$accent",
+          "at": [
+            8,
+            6,
+            2
+          ],
+          "height": 3,
+          "cap": "$accent"
+        },
+        {
+          "op": "set",
+          "block": "$stair",
+          "at": [
+            3,
+            5,
+            7
+          ]
+        },
+        {
+          "op": "set",
+          "block": "$stair",
+          "at": [
+            7,
+            5,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interior",
+      "label": "Furnishings and lights",
+      "phase": "attached",
+      "ops": [
+        {
+          "op": "bed",
+          "block": "$bed",
+          "at": [
+            2,
+            1,
+            2
+          ],
+          "facing": "south"
+        },
+        {
+          "op": "set",
+          "block": "minecraft:crafting_table",
+          "at": [
+            9,
+            1,
+            2
+          ]
+        },
+        {
+          "op": "set",
+          "block": "minecraft:chest[facing=west]",
+          "at": [
+            9,
+            1,
+            3
+          ]
+        },
+        {
+          "op": "set",
+          "block": "minecraft:bookshelf",
+          "at": [
+            2,
+            1,
+            7
+          ]
+        },
+        {
+          "op": "set",
+          "block": "$light",
+          "at": [
+            3,
+            4,
+            4
+          ]
+        },
+        {
+          "op": "set",
+          "block": "$light",
+          "at": [
+            7,
+            4,
+            4
+          ]
+        },
+        {
+          "op": "set",
+          "block": "minecraft:potted_poppy",
+          "at": [
+            3,
+            4,
+            7
+          ]
+        }
+      ]
+    }
+  ]
+}

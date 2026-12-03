@@ -1,0 +1,40 @@
+services:
+  minecraft:
+    # Vanilla (or Paper with MC_TYPE=PAPER) in offline mode for local
+    # development. Do not expose this server to the internet: with
+    # ONLINE_MODE=false anyone can claim any username.
+    image: itzg/minecraft-server:java21
+    container_name: blocksmith-dev
+    ports:
+      # Local-only bind. Change to "25565:25565" to let LAN players join.
+      - '127.0.0.1:25565:25565'
+    environment:
+      EULA: 'TRUE'
+      TYPE: '${MC_TYPE:-VANILLA}'
+      VERSION: '${MC_VERSION:-1.20.4}'
+      ONLINE_MODE: 'false'
+      MEMORY: '2G'
+      MODE: 'creative'
+      DIFFICULTY: 'peaceful'
+      SPAWN_PROTECTION: '0'
+      # Offline UUID for BlockSmith. Override with MC_OPS if you change the
+      # bot username; names are resolved through an online API that does not
+      # know about offline-mode UUIDs.
+      OPS: '${MC_OPS:-e24d3199-706e-3599-ba9e-0764aa644e9c}'
+      ENABLE_COMMAND_BLOCK: 'true'
+      ENABLE_RCON: 'true'
+      RCON_PASSWORD: 'blocksmith'
+      VIEW_DISTANCE: '8'
+      MOTD: 'BlockSmith dev server'
+    volumes:
+      - blocksmith-data:/data
+    healthcheck:
+      test: ['CMD', 'mc-health']
+      interval: 10s
+      timeout: 5s
+      retries: 60
+      start_period: 3m
+    restart: unless-stopped
+
+volumes:
+  blocksmith-data:

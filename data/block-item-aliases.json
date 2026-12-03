@@ -1,0 +1,56 @@
+{
+  "aliases": {
+    "minecraft:wall_torch": "minecraft:torch",
+    "minecraft:soul_wall_torch": "minecraft:soul_torch",
+    "minecraft:redstone_wire": "minecraft:redstone",
+    "minecraft:redstone_wall_torch": "minecraft:redstone_torch",
+    "minecraft:short_grass": "minecraft:short_grass",
+    "minecraft:grass": "minecraft:short_grass",
+    "minecraft:farmland": "minecraft:dirt",
+    "minecraft:dirt_path": "minecraft:dirt",
+    "minecraft:grass_path": "minecraft:dirt",
+    "minecraft:snow": "minecraft:snowball",
+    "minecraft:water": "minecraft:water_bucket",
+    "minecraft:lava": "minecraft:lava_bucket",
+    "minecraft:fire": "minecraft:flint_and_steel",
+    "minecraft:soul_fire": "minecraft:flint_and_steel",
+    "minecraft:frosted_ice": "minecraft:ice",
+    "minecraft:bubble_column": "minecraft:water_bucket"
+  },
+  "suffixAliases": [
+    { "suffix": "_wall_sign", "replace": "_sign" },
+    { "suffix": "_wall_hanging_sign", "replace": "_hanging_sign" },
+    { "suffix": "_wall_banner", "replace": "_banner" },
+    { "suffix": "_wall_skull", "replace": "_skull" },
+    { "suffix": "_wall_head", "replace": "_head" }
+  ],
+  "prefixAliases": [{ "prefix": "potted_", "replace": "flower_pot" }],
+  "suffixDivisors": [
+    { "suffix": "_door", "divisor": 2 },
+    { "suffix": "_bed", "divisor": 2 }
+  ],
+  "explicitDivisors": {
+    "minecraft:tall_grass": 2,
+    "minecraft:large_fern": 2,
+    "minecraft:sunflower": 2,
+    "minecraft:lilac": 2,
+    "minecraft:rose_bush": 2,
+    "minecraft:peony": 2,
+    "minecraft:small_dripleaf": 2,
+    "minecraft:big_dripleaf": 2
+  },
+  "stateMultipliers": ["candles", "pickles", "eggs"],
+  "nonItems": [
+    "minecraft:air",
+    "minecraft:cave_air",
+    "minecraft:void_air",
+    "minecraft:light",
+    "minecraft:barrier",
+    "minecraft:structure_void",
+    "minecraft:end_portal",
+    "minecraft:end_gateway",
+    "minecraft:nether_portal",
+    "minecraft:bubble_column",
+    "minecraft:void_air"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "name": "blocksmith",
+  "version": "0.1.0",
+  "description": "Chat-driven Minecraft build agent: natural-language builds, validated plans, and survival-aware material planning.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "blocksmith": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "data",
+    "config",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsc -p tsconfig.build.json && node scripts/copy-assets.mjs",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "eval": "tsx eval/run.ts",
+    "integration": "tsx test/integration/run.ts"
+  },
+  "dependencies": {
+    "jsonrepair": "^3.15.0",
+    "minecraft-data": "^3.119.0",
+    "mineflayer": "^4.39.0",
+    "p-queue": "^8.1.0",
+    "pino": "^10.4.0",
+    "pino-pretty": "^13.1.2",
+    "vec3": "^0.1.10",
+    "yaml": "^2.9.1",
+    "zod": "^3.25.76",
+    "zod-to-json-schema": "^3.25.2"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "eslint": "^9.39.5",
+    "prettier": "^3.10.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^3.2.4"
+  }
+}

@@ -1,0 +1,328 @@
+{
+  "version": 1,
+  "meta": {
+    "name": "Stone Bridge",
+    "style": "oak and stone",
+    "notes": "Template fallback: supported bridge with railings, lamps and stairs at both ends.",
+    "author": "BlockSmith"
+  },
+  "size": [
+    25,
+    9,
+    9
+  ],
+  "palette": {
+    "foundation": "minecraft:stone_bricks",
+    "wall": "minecraft:oak_planks",
+    "floor": "minecraft:oak_planks",
+    "floor_alt": "minecraft:stripped_oak_log",
+    "frame": "minecraft:oak_log",
+    "roof": "minecraft:stone_bricks",
+    "glass": "minecraft:glass",
+    "door": "minecraft:oak_door",
+    "accent": "minecraft:stone_bricks",
+    "light": "minecraft:lantern",
+    "fence": "minecraft:oak_fence",
+    "gate": "minecraft:oak_fence_gate",
+    "stair": "minecraft:oak_stairs",
+    "bed": "minecraft:red_bed",
+    "soil": "minecraft:dirt",
+    "water": "minecraft:blue_stained_glass"
+  },
+  "components": [
+    {
+      "id": "piers",
+      "phase": "foundation",
+      "ops": [
+        {
+          "op": "fill",
+          "block": "$foundation",
+          "from": [
+            5,
+            0,
+            2
+          ],
+          "to": [
+            7,
+            3,
+            6
+          ],
+          "mode": "solid"
+        },
+        {
+          "op": "fill",
+          "block": "$foundation",
+          "from": [
+            11,
+            0,
+            2
+          ],
+          "to": [
+            13,
+            3,
+            6
+          ],
+          "mode": "solid"
+        },
+        {
+          "op": "fill",
+          "block": "$foundation",
+          "from": [
+            17,
+            0,
+            2
+          ],
+          "to": [
+            19,
+            3,
+            6
+          ],
+          "mode": "solid"
+        }
+      ]
+    },
+    {
+      "id": "deck",
+      "phase": "solid",
+      "ops": [
+        {
+          "op": "fill",
+          "block": "$wall",
+          "from": [
+            2,
+            4,
+            2
+          ],
+          "to": [
+            22,
+            4,
+            6
+          ],
+          "mode": "solid"
+        }
+      ]
+    },
+    {
+      "id": "railings",
+      "phase": "solid",
+      "ops": [
+        {
+          "op": "fence_line",
+          "block": "$fence",
+          "from": [
+            2,
+            5,
+            2
+          ],
+          "to": [
+            22,
+            5,
+            2
+          ]
+        },
+        {
+          "op": "fence_line",
+          "block": "$fence",
+          "from": [
+            2,
+            5,
+            6
+          ],
+          "to": [
+            22,
+            5,
+            6
+          ]
+        },
+        {
+          "op": "column",
+          "block": "$frame",
+          "at": [
+            4,
+            5,
+            2
+          ],
+          "height": 2
+        },
+        {
+          "op": "column",
+          "block": "$frame",
+          "at": [
+            4,
+            5,
+            6
+          ],
+          "height": 2
+        },
+        {
+          "op": "column",
+          "block": "$frame",
+          "at": [
+            10,
+            5,
+            2
+          ],
+          "height": 2
+        },
+        {
+          "op": "column",
+          "block": "$frame",
+          "at": [
+            10,
+            5,
+            6
+          ],
+          "height": 2
+        },
+        {
+          "op": "column",
+          "block": "$frame",
+          "at": [
+            16,
+            5,
+            2
+          ],
+          "height": 2
+        },
+        {
+          "op": "column",
+          "block": "$frame",
+          "at": [
+            16,
+            5,
+            6
+          ],
+          "height": 2
+        },
+        {
+          "op": "column",
+          "block": "$frame",
+          "at": [
+            22,
+            5,
+            2
+          ],
+          "height": 2
+        },
+        {
+          "op": "column",
+          "block": "$frame",
+          "at": [
+            22,
+            5,
+            6
+          ],
+          "height": 2
+        }
+      ]
+    },
+    {
+      "id": "lamps",
+      "phase": "attached",
+      "ops": [
+        {
+          "op": "set",
+          "block": "$light",
+          "at": [
+            4,
+            7,
+            2
+          ]
+        },
+        {
+          "op": "set",
+          "block": "$light",
+          "at": [
+            10,
+            7,
+            2
+          ]
+        },
+        {
+          "op": "set",
+          "block": "$light",
+          "at": [
+            16,
+            7,
+            2
+          ]
+        },
+        {
+          "op": "set",
+          "block": "$light",
+          "at": [
+            22,
+            7,
+            2
+          ]
+        },
+        {
+          "op": "set",
+          "block": "$light",
+          "at": [
+            4,
+            7,
+            6
+          ]
+        },
+        {
+          "op": "set",
+          "block": "$light",
+          "at": [
+            10,
+            7,
+            6
+          ]
+        },
+        {
+          "op": "set",
+          "block": "$light",
+          "at": [
+            16,
+            7,
+            6
+          ]
+        },
+        {
+          "op": "set",
+          "block": "$light",
+          "at": [
+            22,
+            7,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "approaches",
+      "phase": "solid",
+      "ops": [
+        {
+          "op": "stairs_run",
+          "block": "$stair",
+          "from": [
+            0,
+            4,
+            4
+          ],
+          "steps": 5,
+          "direction": "east",
+          "ascent": "down"
+        },
+        {
+          "op": "stairs_run",
+          "block": "$stair",
+          "from": [
+            24,
+            4,
+            4
+          ],
+          "steps": 5,
+          "direction": "west",
+          "ascent": "down"
+        }
+      ]
+    }
+  ]
+}

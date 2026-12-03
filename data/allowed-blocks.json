@@ -1,0 +1,33 @@
+{
+  "note": "Curated safe palette blocks for the Architect prompt. Every entry is filtered against minecraft-data for the target version. Macros add the needed block states.",
+  "blocks": [
+    "oak_planks", "oak_log", "stripped_oak_log", "oak_stairs", "oak_slab", "oak_fence", "oak_fence_gate", "oak_door", "oak_trapdoor",
+    "spruce_planks", "spruce_log", "stripped_spruce_log", "spruce_stairs", "spruce_slab", "spruce_fence", "spruce_fence_gate", "spruce_door", "spruce_trapdoor",
+    "birch_planks", "birch_log", "stripped_birch_log", "birch_stairs", "birch_slab", "birch_fence", "birch_fence_gate", "birch_door", "birch_trapdoor",
+    "jungle_planks", "jungle_log", "stripped_jungle_log", "jungle_stairs", "jungle_slab", "jungle_fence", "jungle_fence_gate", "jungle_door", "jungle_trapdoor",
+    "acacia_planks", "acacia_log", "stripped_acacia_log", "acacia_stairs", "acacia_slab", "acacia_fence", "acacia_fence_gate", "acacia_door", "acacia_trapdoor",
+    "dark_oak_planks", "dark_oak_log", "stripped_dark_oak_log", "dark_oak_stairs", "dark_oak_slab", "dark_oak_fence", "dark_oak_fence_gate", "dark_oak_door", "dark_oak_trapdoor",
+    "mangrove_planks", "mangrove_log", "stripped_mangrove_log", "mangrove_stairs", "mangrove_slab", "mangrove_fence", "mangrove_fence_gate", "mangrove_door", "mangrove_trapdoor",
+    "cherry_planks", "cherry_log", "stripped_cherry_log", "cherry_stairs", "cherry_slab", "cherry_fence", "cherry_fence_gate", "cherry_door", "cherry_trapdoor",
+    "bamboo_planks", "bamboo_block", "stripped_bamboo_block", "bamboo_stairs", "bamboo_slab", "bamboo_fence", "bamboo_fence_gate", "bamboo_door", "bamboo_trapdoor",
+    "cobblestone", "stone", "smooth_stone", "stone_bricks", "mossy_cobblestone", "mossy_stone_bricks", "cracked_stone_bricks", "chiseled_stone_bricks",
+    "deepslate", "cobbled_deepslate", "polished_deepslate", "deepslate_bricks", "deepslate_tiles", "chiseled_deepslate",
+    "blackstone", "polished_blackstone", "polished_blackstone_bricks", "chiseled_polished_blackstone", "gilded_blackstone",
+    "sandstone", "cut_sandstone", "chiseled_sandstone", "smooth_sandstone",
+    "bricks", "mud_bricks", "nether_bricks", "red_nether_bricks",
+    "quartz_block", "chiseled_quartz_block", "quartz_bricks", "smooth_quartz",
+    "prismarine", "prismarine_bricks", "dark_prismarine", "andesite", "diorite", "granite", "calcite", "tuff", "basalt", "obsidian",
+    "glass", "glass_pane", "white_wool", "light_gray_wool", "gray_wool", "black_wool", "brown_wool", "red_wool", "orange_wool", "yellow_wool", "lime_wool", "green_wool", "cyan_wool", "light_blue_wool", "blue_wool", "purple_wool", "magenta_wool", "pink_wool",
+    "white_concrete", "light_gray_concrete", "gray_concrete", "black_concrete", "brown_concrete", "red_concrete", "orange_concrete", "yellow_concrete", "lime_concrete", "green_concrete", "cyan_concrete", "light_blue_concrete", "blue_concrete", "purple_concrete", "magenta_concrete", "pink_concrete",
+    "white_terracotta", "light_gray_terracotta", "gray_terracotta", "black_terracotta", "brown_terracotta", "red_terracotta", "orange_terracotta", "yellow_terracotta", "lime_terracotta", "green_terracotta", "cyan_terracotta", "light_blue_terracotta", "blue_terracotta", "purple_terracotta", "magenta_terracotta", "pink_terracotta",
+    "lantern", "soul_lantern", "torch", "soul_torch", "glowstone", "sea_lantern", "shroomlight", "campfire", "soul_campfire", "end_rod", "redstone_lamp",
+    "crafting_table", "chest", "barrel", "bookshelf", "furnace", "smithing_table", "cartography_table", "lectern", "composter", "cauldron", "anvil",
+    "red_bed", "white_bed", "blue_bed", "green_bed", "brown_bed",
+    "oak_sign", "spruce_sign", "oak_hanging_sign", "spruce_hanging_sign",
+    "iron_bars", "chain", "iron_block", "copper_block", "exposed_copper", "weathered_copper", "oxidized_copper",
+    "dirt", "grass_block", "coarse_dirt", "rooted_dirt", "mud", "clay", "gravel", "sand", "red_sand", "farmland",
+    "oak_leaves", "spruce_leaves", "birch_leaves", "azalea_leaves", "flowering_azalea_leaves", "moss_block",
+    "poppy", "dandelion", "blue_orchid", "azure_bluet", "oxeye_daisy", "cornflower", "lily_of_the_valley", "potted_poppy", "potted_fern", "flower_pot",
+    "water", "lava"
+  ]
+}

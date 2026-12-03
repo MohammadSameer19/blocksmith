@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "meta": {
+    "name": "Town Fountain",
+    "style": "oak and stone",
+    "notes": "Template fallback: circular plaza fountain with a central pillar and lanterns.",
+    "author": "BlockSmith"
+  },
+  "size": [
+    15,
+    9,
+    15
+  ],
+  "palette": {
+    "foundation": "minecraft:stone_bricks",
+    "wall": "minecraft:oak_planks",
+    "floor": "minecraft:oak_planks",
+    "floor_alt": "minecraft:stripped_oak_log",
+    "frame": "minecraft:oak_log",
+    "roof": "minecraft:stone_bricks",
+    "glass": "minecraft:glass",
+    "door": "minecraft:oak_door",
+    "accent": "minecraft:stone_bricks",
+    "light": "minecraft:lantern",
+    "fence": "minecraft:oak_fence",
+    "gate": "minecraft:oak_fence_gate",
+    "stair": "minecraft:oak_stairs",
+    "bed": "minecraft:red_bed",
+    "soil": "minecraft:dirt",
+    "water": "minecraft:blue_stained_glass"
+  },
+  "components": [
+    {
+      "id": "plaza",
+      "phase": "foundation",
+      "ops": [
+        {
+          "op": "fill",
+          "block": "$foundation",
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            14,
+            0,
+            14
+          ],
+          "mode": "solid"
+        }
+      ]
+    },
+    {
+      "id": "basin",
+      "phase": "solid",
+      "ops": [
+        {
+          "op": "cylinder",
+          "block": "$accent",
+          "base": [
+            7,
+            1,
+            7
+          ],
+          "radius": 4,
+          "height": 2,
+          "axis": "y",
+          "hollow": true
+        },
+        {
+          "op": "circle",
+          "block": "minecraft:blue_stained_glass",
+          "center": [
+            7,
+            1,
+            7
+          ],
+          "radius": 3,
+          "axis": "y",
+          "hollow": false
+        }
+      ]
+    },
+    {
+      "id": "centre",
+      "phase": "solid",
+      "ops": [
+        {
+          "op": "column",
+          "block": "$accent",
+          "at": [
+            7,
+            1,
+            7
+          ],
+          "height": 4,
+          "base": "$frame"
+        },
+        {
+          "op": "dome",
+          "block": "$accent",
+          "center": [
+            7,
+            5,
+            7
+          ],
+          "radius": 2,
+          "hollow": true
+        },
+        {
+          "op": "set",
+          "block": "$light",
+          "at": [
+            7,
+            5,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lights",
+      "phase": "attached",
+      "ops": [
+        {
+          "op": "set",
+          "block": "$light",
+          "at": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "op": "set",
+          "block": "$light",
+          "at": [
+            13,
+            1,
+            1
+          ]
+        },
+        {
+          "op": "set",
+          "block": "$light",
+          "at": [
+            1,
+            1,
+            13
+          ]
+        },
+        {
+          "op": "set",
+          "block": "$light",
+          "at": [
+            13,
+            1,
+            13
+          ]
+        },
+        {
+          "op": "floor_pattern",
+          "blocks": [
+            "$foundation",
+            "$accent"
+          ],
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            2,
+            0,
+            2
+          ],
+          "pattern": "checker",
+          "axis": "x"
+        }
+      ]
+    }
+  ]
+}

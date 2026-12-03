@@ -1,0 +1,92 @@
+# BlockSmith configuration
+# Copy this file and edit it, then run: pnpm dev -- --config config/my-server.yaml
+#
+# Environment variables can be referenced as ${VAR} or ${VAR:-default}.
+
+connection:
+  host: localhost
+  # LAN worlds get a random port every time. Override with --port or change it here.
+  port: 25565
+  username: BlockSmith
+  auth: offline # offline | microsoft
+  version: auto # auto, or pin e.g. "1.20.4"
+  reconnect: true
+  reconnectBaseDelayMs: 1000
+  reconnectMaxDelayMs: 60000
+
+chat:
+  prefix: '!'
+  allowlist: [] # empty = anyone. Offline names can be spoofed; use a server whitelist.
+  ops: [] # players allowed to use !stop, !model and !protect
+  confirmTimeoutMs: 600000
+  progressIntervalMs: 2500
+
+minecraft:
+  # Used for block/state/recipe validation. Keep it close to your server version.
+  version: '1.20.4'
+
+llm:
+  chain: [ollama] # ordered fallback chain: ollama, openai_compat, anthropic, mock
+  structuredRetries: 2
+  fallbackToTemplates: true # deterministic architect templates when every provider fails
+  ollama:
+    baseUrl: http://localhost:11434
+    model: qwen2.5-coder:7b
+    capability: small # small | medium | large
+    numCtx: 8192
+    temperature: 0.2
+    keepAlive: 30m
+    timeoutMs: 180000
+  openai_compat:
+    baseUrl: https://api.openai.com/v1
+    apiKeyEnv: OPENAI_API_KEY
+    model: gpt-4o-mini
+    capability: large
+    temperature: 0.2
+    responseFormat: json_object
+    timeoutMs: 120000
+  anthropic:
+    baseUrl: https://api.anthropic.com
+    apiKeyEnv: ANTHROPIC_API_KEY
+    model: claude-3-5-sonnet-latest
+    capability: large
+    maxTokens: 4096
+    temperature: 0.2
+    timeoutMs: 120000
+
+build:
+  maxSize: [64, 64, 64]
+  maxBlocks: 50000
+  commandsPerSecond: 10
+  anchorDistance: 4
+  terrain: flatten # flatten | none | adapt (adapt is experimental)
+  repairLoops: 3
+  allowFluids: false
+  fillLimit: 32768
+  verifySamples: 48
+  previewRefreshMs: 1000
+  maxCommandsPerBuild: 4000
+  maxBuildTimeMs: 900000
+
+survival:
+  enabled: false # phase 2: material accounting, charging and the quartermaster
+  charge: true
+  execution: commands # commands | physical (physical is not implemented in v1)
+  includeChests: false
+  includeArmor: false
+  includeOffhand: false
+  sourcingFile: data/sourcing.json
+
+safety:
+  quotaBlocksPerHour: 100000
+  protectedRegionsFile: .blocksmith/regions.json
+  auditLogFile: .blocksmith/audit.jsonl
+  maxConcurrentSessions: 8
+
+storage:
+  dir: .blocksmith
+  undoDepth: 5
+
+logging:
+  level: info
+  pretty: true

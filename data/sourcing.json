@@ -1,0 +1,355 @@
+{
+  "verifiedVersion": "1.20.4",
+  "updated": "2026-12-01",
+  "entries": {
+    "cobblestone": {
+      "methods": [
+        { "type": "mine", "from": "stone", "tool": "pickaxe", "where": "anywhere underground", "note": "mining stone with any pickaxe drops cobblestone" }
+      ]
+    },
+    "stone": {
+      "methods": [
+        { "type": "smelt", "input": { "cobblestone": 1 }, "note": "smelting cobblestone in a furnace" },
+        { "type": "mine", "from": "stone", "tool": "pickaxe with Silk Touch", "where": "underground" }
+      ]
+    },
+    "smooth_stone": {
+      "methods": [
+        { "type": "smelt", "input": { "stone": 1 }, "note": "smelt stone in a furnace" }
+      ]
+    },
+    "stone_bricks": {
+      "methods": [
+        { "type": "craft", "input": { "stone": 4 }, "yield": 4, "station": "crafting_table" },
+        { "type": "mine", "from": "stronghold and village structures", "tool": "pickaxe", "where": "strongholds, villages, pillager outposts" }
+      ]
+    },
+    "mossy_cobblestone": {
+      "methods": [
+        { "type": "craft", "input": { "cobblestone": 1, "vine": 1 }, "yield": 1, "station": "crafting_table" },
+        { "type": "mine", "where": "dungeons, jungle temples, taiga villages" }
+      ]
+    },
+    "deepslate": {
+      "methods": [
+        { "type": "mine", "tool": "pickaxe with Silk Touch", "where": "deep underground, below Y=0" }
+      ]
+    },
+    "cobbled_deepslate": {
+      "methods": [
+        { "type": "mine", "from": "deepslate", "tool": "any pickaxe", "where": "deep underground, below Y=0" }
+      ]
+    },
+    "polished_deepslate": {
+      "methods": [
+        { "type": "craft", "input": { "cobbled_deepslate": 4 }, "yield": 4, "station": "crafting_table" }
+      ]
+    },
+    "deepslate_bricks": {
+      "methods": [
+        { "type": "craft", "input": { "polished_deepslate": 4 }, "yield": 4, "station": "crafting_table" }
+      ]
+    },
+    "deepslate_tiles": {
+      "methods": [
+        { "type": "craft", "input": { "deepslate_bricks": 4 }, "yield": 4, "station": "crafting_table" }
+      ]
+    },
+    "blackstone": {
+      "methods": [
+        { "type": "mine", "tool": "pickaxe", "where": "the Nether, in basalt deltas and near lava" }
+      ]
+    },
+    "basalt": {
+      "methods": [
+        { "type": "mine", "tool": "pickaxe", "where": "the Nether, in basalt deltas and soul sand valleys" }
+      ]
+    },
+    "calcite": {
+      "methods": [
+        { "type": "mine", "tool": "pickaxe", "where": "geodes and stony peaks" }
+      ]
+    },
+    "tuff": {
+      "methods": [
+        { "type": "mine", "tool": "pickaxe", "where": "underground, in ore blobs below Y=0" }
+      ]
+    },
+    "andesite": {
+      "methods": [
+        { "type": "mine", "tool": "pickaxe", "where": "underground in stone blobs" },
+        { "type": "craft", "input": { "diorite": 1, "cobblestone": 1 }, "yield": 2, "station": "crafting_table" }
+      ]
+    },
+    "diorite": {
+      "methods": [
+        { "type": "mine", "tool": "pickaxe", "where": "underground in stone blobs" },
+        { "type": "craft", "input": { "cobblestone": 2, "quartz": 2 }, "yield": 2, "station": "crafting_table" }
+      ]
+    },
+    "granite": {
+      "methods": [
+        { "type": "mine", "tool": "pickaxe", "where": "underground in stone blobs" },
+        { "type": "craft", "input": { "diorite": 1, "quartz": 1 }, "yield": 2, "station": "crafting_table" }
+      ]
+    },
+    "sand": {
+      "methods": [
+        { "type": "dig", "tool": "shovel recommended", "where": "beaches, deserts and riverbeds" }
+      ]
+    },
+    "red_sand": {
+      "methods": [
+        { "type": "dig", "tool": "shovel recommended", "where": "badlands and mesa biomes" }
+      ]
+    },
+    "sandstone": {
+      "methods": [
+        { "type": "craft", "input": { "sand": 4 }, "yield": 1, "station": "crafting_table" },
+        { "type": "mine", "tool": "pickaxe", "where": "desert temples and wells" }
+      ]
+    },
+    "glass": {
+      "methods": [
+        { "type": "smelt", "input": { "sand": 1 }, "note": "smelt sand in a furnace; red sand also works" }
+      ]
+    },
+    "glass_pane": {
+      "methods": [
+        { "type": "craft", "input": { "glass": 6 }, "yield": 16, "station": "crafting_table" }
+      ]
+    },
+    "bricks": {
+      "methods": [
+        { "type": "craft", "input": { "brick": 4 }, "yield": 1, "station": "crafting_table" },
+        { "type": "mine", "where": "plains villages and ocean ruins" }
+      ]
+    },
+    "brick": {
+      "methods": [
+        { "type": "smelt", "input": { "clay_ball": 1 }, "note": "smelt clay balls in a furnace" }
+      ]
+    },
+    "clay_ball": {
+      "methods": [
+        { "type": "dig", "from": "clay", "tool": "shovel", "where": "riverbeds and swamp edges", "note": "clay blocks drop 4 clay balls" }
+      ]
+    },
+    "terracotta": {
+      "methods": [
+        { "type": "smelt", "input": { "clay": 1 }, "note": "smelt clay blocks in a furnace" },
+        { "type": "mine", "where": "badlands and mesa biomes" }
+      ]
+    },
+    "quartz_block": {
+      "methods": [
+        { "type": "craft", "input": { "quartz": 4 }, "yield": 1, "station": "crafting_table" }
+      ]
+    },
+    "quartz": {
+      "methods": [
+        { "type": "mine", "from": "nether_quartz_ore", "tool": "pickaxe", "where": "the Nether" }
+      ]
+    },
+    "prismarine": {
+      "methods": [
+        { "type": "craft", "input": { "prismarine_shard": 4 }, "yield": 1, "station": "crafting_table" },
+        { "type": "mine", "where": "ocean monuments and guardians" }
+      ]
+    },
+    "prismarine_shard": {
+      "methods": [
+        { "type": "kill", "from": "guardians and elder guardians", "where": "ocean monuments" }
+      ]
+    },
+    "copper_block": {
+      "methods": [
+        { "type": "craft", "input": { "copper_ingot": 9 }, "yield": 1, "station": "crafting_table" }
+      ]
+    },
+    "copper_ingot": {
+      "methods": [
+        { "type": "smelt", "input": { "raw_copper": 1 }, "note": "smelt raw copper or copper ore" },
+        { "type": "mine", "from": "copper_ore or deepslate_copper_ore", "tool": "stone pickaxe or better", "where": "underground in copper blobs" }
+      ]
+    },
+    "iron_ingot": {
+      "methods": [
+        { "type": "smelt", "input": { "raw_iron": 1 }, "note": "smelt raw iron or iron ore" },
+        { "type": "mine", "from": "iron_ore or deepslate_iron_ore", "tool": "stone pickaxe or better", "where": "underground" }
+      ]
+    },
+    "gold_ingot": {
+      "methods": [
+        { "type": "smelt", "input": { "raw_gold": 1 }, "note": "smelt raw gold or gold ore" },
+        { "type": "mine", "from": "gold_ore or deepslate_gold_ore", "tool": "iron pickaxe or better", "where": "underground, below Y=32" }
+      ]
+    },
+    "coal": {
+      "methods": [
+        { "type": "mine", "from": "coal_ore or deepslate_coal_ore", "tool": "pickaxe", "where": "underground" }
+      ]
+    },
+    "charcoal": {
+      "methods": [
+        { "type": "smelt", "input": { "oak_log": 1 }, "note": "smelt any log in a furnace using fuel" }
+      ]
+    },
+    "oak_log": {
+      "methods": [
+        { "type": "mine", "from": "oak trees", "tool": "axe", "where": "forests and plains" }
+      ]
+    },
+    "oak_planks": {
+      "methods": [
+        { "type": "craft", "input": { "oak_log": 1 }, "yield": 4, "station": "inventory" }
+      ]
+    },
+    "spruce_planks": {
+      "methods": [
+        { "type": "craft", "input": { "spruce_log": 1 }, "yield": 4, "station": "inventory" }
+      ]
+    },
+    "birch_planks": {
+      "methods": [
+        { "type": "craft", "input": { "birch_log": 1 }, "yield": 4, "station": "inventory" }
+      ]
+    },
+    "stick": {
+      "methods": [
+        { "type": "craft", "input": { "oak_planks": 2 }, "yield": 4, "station": "inventory" }
+      ]
+    },
+    "torch": {
+      "methods": [
+        { "type": "craft", "input": { "coal": 1, "stick": 1 }, "yield": 4, "station": "inventory", "note": "charcoal works instead of coal" }
+      ]
+    },
+    "lantern": {
+      "methods": [
+        { "type": "craft", "input": { "iron_nugget": 8, "torch": 1 }, "yield": 1, "station": "crafting_table" }
+      ]
+    },
+    "iron_nugget": {
+      "methods": [
+        { "type": "craft", "input": { "iron_ingot": 1 }, "yield": 9, "station": "inventory" }
+      ]
+    },
+    "iron_bars": {
+      "methods": [
+        { "type": "craft", "input": { "iron_ingot": 6 }, "yield": 16, "station": "crafting_table" }
+      ]
+    },
+    "chain": {
+      "methods": [
+        { "type": "craft", "input": { "iron_ingot": 1, "iron_nugget": 2 }, "yield": 1, "station": "crafting_table" }
+      ]
+    },
+    "oak_door": {
+      "methods": [
+        { "type": "craft", "input": { "oak_planks": 6 }, "yield": 3, "station": "crafting_table" }
+      ]
+    },
+    "oak_stairs": {
+      "methods": [
+        { "type": "craft", "input": { "oak_planks": 6 }, "yield": 4, "station": "crafting_table" }
+      ]
+    },
+    "oak_slab": {
+      "methods": [
+        { "type": "craft", "input": { "oak_planks": 3 }, "yield": 6, "station": "crafting_table" }
+      ]
+    },
+    "oak_fence": {
+      "methods": [
+        { "type": "craft", "input": { "oak_planks": 4, "stick": 2 }, "yield": 3, "station": "crafting_table" }
+      ]
+    },
+    "white_wool": {
+      "methods": [
+        { "type": "craft", "input": { "string": 4 }, "yield": 1, "station": "crafting_table" },
+        { "type": "kill", "from": "sheep", "tool": "shears or any sword", "where": "grassland" }
+      ]
+    },
+    "string": {
+      "methods": [
+        { "type": "kill", "from": "spiders and cave spiders", "where": "dark areas and mineshafts" },
+        { "type": "craft", "input": { "white_wool": 1 }, "yield": 4, "station": "inventory" }
+      ]
+    },
+    "white_concrete_powder": {
+      "methods": [
+        { "type": "craft", "input": { "white_dye": 1, "sand": 4, "gravel": 4 }, "yield": 8, "station": "crafting_table" }
+      ]
+    },
+    "white_concrete": {
+      "methods": [
+        { "type": "place", "from": "white_concrete_powder", "note": "place concrete powder in water; it hardens into concrete" }
+      ]
+    },
+    "gravel": {
+      "methods": [
+        { "type": "dig", "tool": "shovel", "where": "underground, beaches and the Nether" }
+      ]
+    },
+    "obsidian": {
+      "methods": [
+        { "type": "mine", "tool": "diamond pickaxe or better", "where": "where water flows onto a lava source block" }
+      ]
+    },
+    "netherrack": {
+      "methods": [
+        { "type": "mine", "tool": "pickaxe", "where": "the Nether" }
+      ]
+    },
+    "soul_sand": {
+      "methods": [
+        { "type": "mine", "tool": "shovel", "where": "soul sand valleys in the Nether" }
+      ]
+    },
+    "glowstone": {
+      "methods": [
+        { "type": "mine", "tool": "pickaxe", "where": "the Nether ceiling" },
+        { "type": "craft", "input": { "glowstone_dust": 4 }, "yield": 1, "station": "crafting_table" }
+      ]
+    },
+    "glowstone_dust": {
+      "methods": [
+        { "type": "kill", "from": "blazes and witches", "where": "nether fortresses and witch huts" }
+      ]
+    },
+    "sea_lantern": {
+      "methods": [
+        { "type": "craft", "input": { "prismarine_shard": 4, "prismarine_crystals": 5 }, "yield": 1, "station": "crafting_table" },
+        { "type": "mine", "where": "ocean monuments" }
+      ]
+    },
+    "prismarine_crystals": {
+      "methods": [
+        { "type": "kill", "from": "guardians", "where": "ocean monuments" }
+      ]
+    }
+  },
+  "recipes": {
+    "minecraft:stone": { "type": "smelt", "input": { "minecraft:cobblestone": 1 }, "yield": 1, "station": "furnace" },
+    "minecraft:smooth_stone": { "type": "smelt", "input": { "minecraft:stone": 1 }, "yield": 1, "station": "furnace" },
+    "minecraft:glass": { "type": "smelt", "input": { "minecraft:sand": 1 }, "yield": 1, "station": "furnace" },
+    "minecraft:charcoal": { "type": "smelt", "input": { "minecraft:oak_log": 1 }, "yield": 1, "station": "furnace" },
+    "minecraft:iron_ingot": { "type": "smelt", "input": { "minecraft:raw_iron": 1 }, "yield": 1, "station": "furnace" },
+    "minecraft:gold_ingot": { "type": "smelt", "input": { "minecraft:raw_gold": 1 }, "yield": 1, "station": "furnace" },
+    "minecraft:copper_ingot": { "type": "smelt", "input": { "minecraft:raw_copper": 1 }, "yield": 1, "station": "furnace" },
+    "minecraft:brick": { "type": "smelt", "input": { "minecraft:clay_ball": 1 }, "yield": 1, "station": "furnace" },
+    "minecraft:terracotta": { "type": "smelt", "input": { "minecraft:clay": 1 }, "yield": 1, "station": "furnace" },
+    "minecraft:cracked_stone_bricks": { "type": "smelt", "input": { "minecraft:stone_bricks": 1 }, "yield": 1, "station": "furnace" },
+    "minecraft:smooth_sandstone": { "type": "smelt", "input": { "minecraft:sandstone": 1 }, "yield": 1, "station": "furnace" },
+    "minecraft:stone_bricks": { "type": "craft", "input": { "minecraft:stone": 4 }, "yield": 4, "station": "crafting_table" },
+    "minecraft:deepslate_bricks": { "type": "craft", "input": { "minecraft:polished_deepslate": 4 }, "yield": 4, "station": "crafting_table" },
+    "minecraft:deepslate_tiles": { "type": "craft", "input": { "minecraft:deepslate_bricks": 4 }, "yield": 4, "station": "crafting_table" },
+    "minecraft:polished_blackstone": { "type": "craft", "input": { "minecraft:blackstone": 4 }, "yield": 4, "station": "crafting_table" },
+    "minecraft:polished_blackstone_bricks": { "type": "craft", "input": { "minecraft:polished_blackstone": 4 }, "yield": 4, "station": "crafting_table" },
+    "minecraft:quartz_block": { "type": "craft", "input": { "minecraft:quartz": 4 }, "yield": 1, "station": "crafting_table" },
+    "minecraft:prismarine": { "type": "craft", "input": { "minecraft:prismarine_shard": 4 }, "yield": 1, "station": "crafting_table" },
+    "minecraft:white_wool": { "type": "craft", "input": { "minecraft:string": 4 }, "yield": 1, "station": "crafting_table" },
+    "minecraft:white_concrete_powder": { "type": "craft", "input": { "minecraft:white_dye": 1, "minecraft:sand": 4, "minecraft:gravel": 4 }, "yield": 8, "station": "crafting_table" }
+  }
+}
