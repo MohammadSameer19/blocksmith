@@ -21,7 +21,7 @@ validated, voxelized, linted, compiled and executed by deterministic code.
 
 - **Natural-language builds** with staged generation: design brief, one
   component at a time, deterministic validation, and repair loops.
-- **Local-first LLM** through Ollama by default; OpenAI-compatible and Anthropic
+- **Local-first LLM** through Ollama by default. NVIDIA NIM, OpenAI-compatible and Anthropic
   providers are drop-in alternatives. A mock provider and deterministic
   templates keep everything usable without a model.
 - **Validated output**: block/state checks against `minecraft-data`, palette
@@ -279,6 +279,34 @@ pnpm dev
 Anthropic works the same way with `chain: [anthropic]` and
 `ANTHROPIC_API_KEY`.
 
+## NVIDIA NIM setup
+
+The [NIM preset](config/nvidia.yaml) sends build prompts to NVIDIA's hosted
+Nemotron 3 Ultra model. It tries local Ollama if NIM fails, then templates.
+The default configuration keeps using Ollama alone.
+
+1. Generate an API key on [NVIDIA Build](https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b).
+2. Run these commands in the project directory in PowerShell. The key stays
+   in the current shell environment. Keep it out of Git and Minecraft chat.
+
+   ```powershell
+   $env:NVIDIA_API_KEY = [System.Net.NetworkCredential]::new('', (Read-Host 'NVIDIA API key' -AsSecureString)).Password
+   pnpm.cmd dev -- model -c config/nvidia.yaml
+   pnpm.cmd dev -- dry-run -c config/nvidia.yaml --prompt "a small oak cottage" --out cottage.txt
+   ```
+
+3. Check that the dry run reports `nvidia_nim`. The model probe checks the
+   catalog only. A successful dry run can also come from a fallback.
+4. Start your Minecraft server, then run the bot in the same shell. Replace
+   `25565` with the port shown in chat for a LAN world.
+
+   ```powershell
+   pnpm.cmd dev -- -c config/nvidia.yaml --host 127.0.0.1 --port 25565
+   ```
+
+If you already have a custom server config, set `llm.chain` to
+`[nvidia_nim, ollama]` in that file instead. See the [provider settings](docs/configuration.md#llmnvidia_nim).
+
 ## Ollama setup
 
 1. Install Ollama from <https://ollama.com/download> (the desktop app starts
@@ -421,7 +449,7 @@ Common settings:
 | `chat.prefix`               | `!`                   | Command prefix.                                                    |
 | `chat.allowlist`            | `[]`                  | Allowed player names; empty means everyone.                        |
 | `chat.ops`                  | `[]`                  | Players allowed to protect regions/stop builds.                    |
-| `llm.chain`                 | `[ollama]`            | Ordered providers: `ollama`, `openai_compat`, `anthropic`, `mock`. |
+| `llm.chain`                 | `[ollama]`            | Ordered providers: `ollama`, `nvidia_nim`, `openai_compat`, `anthropic`, `mock`. |
 | `llm.fallbackToTemplates`   | `true`                | Use deterministic templates when models fail.                      |
 | `build.maxSize`             | `[64,64,64]`          | Maximum plan dimensions.                                           |
 | `build.maxBlocks`           | `50000`               | Maximum placed blocks.                                             |
@@ -591,7 +619,7 @@ src/
   connection/           Mineflayer gateway, command round-trip, player info
   chat/                 parser and tellraw formatting
   orchestrator/         per-player state machine and build queue
-  llm/                  Ollama, OpenAI-compatible, Anthropic, mock, chain
+  llm/                  Ollama, NVIDIA NIM, OpenAI-compatible, Anthropic, mock, chain
   agents/              architect, critic, quartermaster, router, templates
   dsl/                  Zod schema, validator, voxelizer, macros, rotation
   voxel/                IR, merge, BOM, ASCII, lint

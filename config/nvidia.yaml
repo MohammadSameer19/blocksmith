@@ -1,0 +1,6 @@
+# Hosted NVIDIA NIM first, then local Ollama and deterministic templates.
+# Set NVIDIA_API_KEY in the shell. Other settings use built-in defaults.
+llm:
+  chain: [nvidia_nim, ollama]
+  nvidia_nim:
+    model: nvidia/nemotron-3-ultra-550b-a55b

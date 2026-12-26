@@ -328,6 +328,13 @@ async function runModel(config: BlockSmithConfig, options: CliOptions): Promise<
     );
   }
   const ollamaProvider = chain.providers.find((provider) => provider.name === 'ollama');
+  if (results.some((entry) => entry.provider === 'nvidia_nim' && !entry.available)) {
+    const nim = config.llm.nvidia_nim;
+    lines.push(
+      '',
+      `Check ${nim.apiKeyEnv}, endpoint connectivity and model ID at ${nim.baseUrl}/models.`,
+    );
+  }
   if (ollamaProvider && 'listModels' in ollamaProvider) {
     const listed = await (ollamaProvider as { listModels(): Promise<string[]> }).listModels();
     if (listed.length > 0) {

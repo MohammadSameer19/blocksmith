@@ -51,6 +51,13 @@ export const OpenAiCompatConfigSchema = z.object({
   responseFormat: z.enum(['json_object', 'json_schema']).default('json_object'),
 });
 
+export const NvidiaNimConfigSchema = OpenAiCompatConfigSchema.extend({
+  baseUrl: z.string().url().default('https://integrate.api.nvidia.com/v1'),
+  apiKeyEnv: z.string().min(1).default('NVIDIA_API_KEY'),
+  model: z.string().min(1).default('nvidia/nemotron-3-ultra-550b-a55b'),
+  maxTokens: z.number().int().positive().default(4096),
+});
+
 export const AnthropicConfigSchema = z.object({
   baseUrl: z.string().url().default('https://api.anthropic.com'),
   apiKeyEnv: z.string().default('ANTHROPIC_API_KEY'),
@@ -63,10 +70,13 @@ export const AnthropicConfigSchema = z.object({
 });
 
 export const LlmConfigSchema = z.object({
-  chain: z.array(z.enum(['ollama', 'openai_compat', 'anthropic', 'mock'])).default(['ollama']),
+  chain: z
+    .array(z.enum(['ollama', 'nvidia_nim', 'openai_compat', 'anthropic', 'mock']))
+    .default(['ollama']),
   structuredRetries: z.number().int().min(0).max(5).default(2),
   fallbackToTemplates: z.boolean().default(true),
   ollama: OllamaConfigSchema,
+  nvidia_nim: NvidiaNimConfigSchema.default({}),
   openai_compat: OpenAiCompatConfigSchema,
   anthropic: AnthropicConfigSchema,
 });
@@ -140,6 +150,7 @@ export type SafetyConfig = z.infer<typeof SafetyConfigSchema>;
 export type LlmConfig = z.infer<typeof LlmConfigSchema>;
 export type OllamaConfig = z.infer<typeof OllamaConfigSchema>;
 export type OpenAiCompatConfig = z.infer<typeof OpenAiCompatConfigSchema>;
+export type NvidiaNimConfig = z.infer<typeof NvidiaNimConfigSchema>;
 export type AnthropicConfig = z.infer<typeof AnthropicConfigSchema>;
 export type Capability = z.infer<typeof CapabilitySchema>;
 

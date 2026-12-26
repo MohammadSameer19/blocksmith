@@ -26,7 +26,7 @@ minecraft:
   version: '1.20.4'
 
 llm:
-  chain: [ollama] # ordered fallback chain: ollama, openai_compat, anthropic, mock
+  chain: [ollama] # ordered fallback chain: ollama, nvidia_nim, openai_compat, anthropic, mock
   structuredRetries: 2
   fallbackToTemplates: true # deterministic architect templates when every provider fails
   ollama:
@@ -37,6 +37,15 @@ llm:
     temperature: 0.2
     keepAlive: 30m
     timeoutMs: 180000
+  nvidia_nim:
+    baseUrl: https://integrate.api.nvidia.com/v1
+    apiKeyEnv: NVIDIA_API_KEY
+    model: nvidia/nemotron-3-ultra-550b-a55b
+    capability: large
+    temperature: 0.2
+    maxTokens: 4096
+    responseFormat: json_object
+    timeoutMs: 120000
   openai_compat:
     baseUrl: https://api.openai.com/v1
     apiKeyEnv: OPENAI_API_KEY

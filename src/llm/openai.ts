@@ -30,7 +30,7 @@ function isLocalHost(baseUrl: string): boolean {
 }
 
 export class OpenAiCompatProvider implements LlmProvider {
-  readonly name = 'openai_compat';
+  readonly name: string = 'openai_compat';
   readonly model: string;
   readonly capability: OpenAiCompatConfig['capability'];
   private readonly config: OpenAiCompatConfig;
@@ -55,12 +55,20 @@ export class OpenAiCompatProvider implements LlmProvider {
         headers: this.apiKey ? { authorization: `Bearer ${this.apiKey}` } : {},
         signal,
       });
-      return response.ok;
+      return response.ok && (await this.modelAvailable(response));
     } catch {
       return false;
     } finally {
       cancel();
     }
+  }
+
+  protected async modelAvailable(_response: Response): Promise<boolean> {
+    return true;
+  }
+
+  protected completionOptions(request: LlmRequest): Record<string, unknown> {
+    return request.maxTokens ? { max_tokens: request.maxTokens } : {};
   }
 
   async complete(request: LlmRequest): Promise<LlmResponse> {
@@ -71,7 +79,7 @@ export class OpenAiCompatProvider implements LlmProvider {
         model: this.config.model,
         messages: request.messages,
         temperature: request.temperature ?? this.config.temperature,
-        ...(request.maxTokens ? { max_tokens: request.maxTokens } : {}),
+        ...this.completionOptions(request),
       };
       if (request.schema) {
         if (this.config.responseFormat === 'json_schema') {

@@ -76,7 +76,8 @@ the protocol, while `minecraft.version` controls the block and recipe data.
 
 | Key                   | Type        | Default    | Description                                                                                       |
 | --------------------- | ----------- | ---------- | ------------------------------------------------------------------------------------------------- |
-| `chain`               | array       | `[ollama]` | Ordered providers to try: `ollama`, `openai_compat`, `anthropic`, `mock`. Duplicates are ignored. |
+| `chain`               | array       | `[ollama]` | Ordered providers to try: `ollama`, `nvidia_nim`, `openai_compat`, `anthropic`, `mock`. Duplicates are ignored. |
+| `nvidia_nim.*`        | object      | see below  | NVIDIA NIM provider settings. |
 | `structuredRetries`   | integer 0–5 | `2`        | Retries when structured JSON is invalid.                                                          |
 | `fallbackToTemplates` | boolean     | `true`     | Use deterministic templates when all providers fail.                                              |
 | `ollama.*`            | object      | see below  | Local provider settings.                                                                          |
@@ -98,6 +99,33 @@ either uses a template or reports a clear error.
 | `temperature` | number 0–2                     | `0.2`                    | Sampling temperature.                            |
 | `keepAlive`   | string                         | `30m`                    | How long Ollama keeps the model loaded.          |
 | `timeoutMs`   | integer                        | `180000`                 | Per-request timeout.                             |
+
+### `llm.nvidia_nim`
+
+Use `chain: [nvidia_nim]` for NVIDIA only or `chain: [ollama, nvidia_nim]`
+to send prompts to NVIDIA when local generation fails. The hosted service
+uses the shell variable `NVIDIA_API_KEY`. BlockSmith does not load .env files.
+
+```yaml
+llm:
+  chain: [nvidia_nim, ollama]
+  nvidia_nim:
+    baseUrl: https://integrate.api.nvidia.com/v1
+    apiKeyEnv: NVIDIA_API_KEY
+    model: nvidia/nemotron-3-ultra-550b-a55b
+    maxTokens: 4096
+    responseFormat: json_object
+    capability: large
+    temperature: 0.2
+    timeoutMs: 120000
+```
+
+The model ID must match an entry in the endpoint's `/models` response.
+`maxTokens` caps each completion. Smaller per-task limits still apply.
+The preset disables thinking for Nemotron 3 Ultra to preserve those limits.
+Choose `json_schema` only for models that support it. For a local NIM
+endpoint, set `baseUrl` to the local API including `/v1` and use a separate
+`apiKeyEnv` so the hosted key is never sent to that endpoint.
 
 ### `llm.openai_compat`
 

@@ -90,7 +90,11 @@ export function mergeDeep<T>(base: T, override: DeepPartial<T> | undefined): T {
   return override as T;
 }
 
-const OPTIONAL_KEYS = new Set(['llm.openai_compat.apiKey', 'llm.anthropic.apiKey']);
+const OPTIONAL_KEYS = new Set([
+  'llm.openai_compat.apiKey',
+  'llm.nvidia_nim.apiKey',
+  'llm.anthropic.apiKey',
+]);
 
 function rejectUnknownKeys(schemaValue: unknown, inputValue: unknown, path: string): void {
   if (
@@ -147,7 +151,7 @@ export function substituteEnv(value: unknown, env: NodeJS.ProcessEnv): unknown {
 export function redactConfig(config: BlockSmithConfig): Record<string, unknown> {
   const clone = structuredClone(config) as unknown as Record<string, unknown>;
   const llm = clone.llm as Record<string, any>;
-  for (const provider of ['openai_compat', 'anthropic']) {
+  for (const provider of ['openai_compat', 'nvidia_nim', 'anthropic']) {
     if (llm?.[provider]?.apiKey) llm[provider].apiKey = '<redacted>';
   }
   return clone;
