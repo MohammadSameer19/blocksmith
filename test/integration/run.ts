@@ -119,7 +119,7 @@ interface IntegrationOptions {
 
 function parseIntegrationArgs(argv: string[]): IntegrationOptions {
   const { values } = parseArgs({
-    args: argv,
+    args: argv[0] === '--' ? argv.slice(1) : argv,
     options: {
       config: { type: 'string', short: 'c' },
       host: { type: 'string' },

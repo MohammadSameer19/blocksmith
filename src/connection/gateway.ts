@@ -28,7 +28,7 @@ function normalizePosition(position: { x: number; y: number; z: number }): Vec3 
  * and reconnects with exponential backoff.
  */
 export class MineflayerGateway implements Gateway {
-  readonly username: string;
+  private playerName: string;
   private readonly connection: ConnectionConfig;
   private readonly logger: Logger | undefined;
   private bot: Bot | null = null;
@@ -47,8 +47,13 @@ export class MineflayerGateway implements Gateway {
 
   constructor(options: MineflayerGatewayOptions) {
     this.connection = options.connection;
-    this.username = options.connection.username;
     this.logger = options.logger;
+    this.playerName =
+      this.connection.auth === 'microsoft' ? '<bot-player-name>' : this.connection.username;
+  }
+
+  get username(): string {
+    return this.playerName;
   }
 
   get connected(): boolean {
@@ -171,6 +176,15 @@ export class MineflayerGateway implements Gateway {
       throw error;
     });
 
+    this.playerName = bot.username;
+    let ready = false;
+    bot.once('end', () => {
+      if (this.bot !== bot) return;
+      this.bot = null;
+      this.logger?.warn('Disconnected from the Minecraft server');
+      if (ready) this.scheduleReconnect();
+    });
+
     // Spawn fires before the surrounding chunk data arrives. Wait for it so
     // callers can read blocks immediately (undo capture, verification).
     try {
@@ -179,12 +193,8 @@ export class MineflayerGateway implements Gateway {
       this.logger?.warn({ err: String(error) }, 'World chunks did not load in time');
     }
 
-    bot.on('end', () => {
-      if (this.bot !== bot) return;
-      this.bot = null;
-      this.logger?.warn('Disconnected from the Minecraft server');
-      this.scheduleReconnect();
-    });
+    if (this.bot !== bot) throw new Error('Disconnected while loading world chunks');
+    ready = true;
 
     this.reconnectAttempt = 0;
     const reconnect = this.connectedOnce;
@@ -212,13 +222,13 @@ export class MineflayerGateway implements Gateway {
     );
     this.reconnectAttempt++;
     this.logger?.info({ delayMs: delay }, 'Reconnecting after backoff');
+    // Keep the CLI alive even when the server socket was its last active handle.
     this.reconnectTimer = setTimeout(() => {
       this.connectOnce().catch((error) => {
         this.logger?.warn({ err: String(error) }, 'Reconnect attempt failed');
         this.scheduleReconnect();
       });
     }, delay);
-    this.reconnectTimer.unref?.();
   }
 
   private roundTrip(): RoundTrip {

@@ -307,7 +307,8 @@ export class Orchestrator {
     request: string,
     options: { extraContext?: string; maxSize?: Vec3 } = {},
   ): Promise<void> {
-    if (this.gateway.opStatus() === false) {
+    // The host may have granted OP since the startup probe.
+    if (this.gateway.opStatus() === false && (await this.gateway.probeOp()) !== true) {
       await this.reply(
         player,
         `I need to be OP to place blocks. A server operator can run: /op ${this.gateway.username}`,

@@ -141,7 +141,7 @@ export function createRuntime(options: CreateRuntimeOptions): BlockSmithRuntime 
       const op = await gateway.probeOp();
       if (op === false) {
         logger.warn(
-          `The bot is not an operator. Grant it with: /op ${config.connection.username} (or enable cheats in a LAN world).`,
+          `The bot is not an operator. Grant it with: /op ${gateway.username} (or enable cheats in a LAN world).`,
         );
       } else if (op === null) {
         logger.warn(

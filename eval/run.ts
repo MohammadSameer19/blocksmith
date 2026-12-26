@@ -42,6 +42,7 @@ interface PromptResult {
 }
 
 const { values } = parseArgs({
+  args: process.argv.slice(process.argv[2] === '--' ? 3 : 2),
   options: {
     config: { type: 'string' },
     mode: { type: 'string', default: 'mock' },

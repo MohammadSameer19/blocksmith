@@ -110,6 +110,35 @@ Wait for the preview, then `!confirm`. Use `!undo` to revert.
 
 ## Setup guides
 
+### Windows first run
+
+Use a **new Java 1.20.4 test world**. The locked libraries lack protocol
+data for 26.2 and 26.3. Passing `--version 1.20.4` cannot convert a newer
+server. Keep newer saves separate and never open them with an older client.
+
+In PowerShell, from the project directory, check the installation without
+connecting to Minecraft:
+
+```powershell
+pnpm.cmd install --frozen-lockfile
+pnpm.cmd dev -- --help
+pnpm.cmd dev -- dry-run --prompt "a small oak cottage" --out cottage.txt
+```
+
+For one account, use the local Docker server above with Docker Desktop running.
+Review the Minecraft EULA before starting it (Compose sets `EULA=TRUE`).
+Join `127.0.0.1:25565` in Multiplayer, then start the bot in PowerShell:
+
+```powershell
+pnpm.cmd dev -- --host 127.0.0.1 --port 25565
+```
+
+Wait for `BlockSmith is ready`. Stand near the bot on open ground and try
+`!help`, then `!build a small oak cottage`. Check the preview before
+`!confirm`. The default terrain mode flattens the site. Use `!cancel` to
+discard the preview. Stop the bot with Ctrl+C and the local server with
+`docker compose stop`.
+
 ### A. LAN world + TLauncher (offline auth)
 
 1. Create or open a singleplayer Java world.
@@ -121,7 +150,8 @@ Wait for the preview, then `!confirm`. Use `!undo` to revert.
    pnpm dev -- --port 54321
    ```
 
-   The default config is `connection.auth: offline`, which matches LAN worlds.
+   The default `connection.auth: offline` requires a world accepting offline
+   players. For a world requiring Microsoft login, use section B.
    If the bot runs on another machine, add `--host <host-LAN-IP>`.
 
 4. In the world, op the bot. The world host can type:
@@ -143,7 +173,8 @@ The bot needs its own Microsoft account that owns Minecraft Java Edition. It
 does not need to be a separate purchase if you use an account you already own,
 but the bot and the player cannot be the same account at the same time.
 
-1. In your config file (or `config/default.yaml`), set:
+1. Open a new Creative world to LAN with cheats enabled. Note the port in
+   chat. In your config file (or `config/default.yaml`), set:
 
    ```yaml
    connection:
@@ -163,7 +194,10 @@ but the bot and the player cannot be the same account at the same time.
    with the bot's Microsoft account, and approve the login. Tokens are cached
    for later runs.
 
-3. Open the LAN world with cheats and run `/op <bot-player-name>`.
+3. Run `/op <bot-player-name>` using the bot's in-game name. If the LAN
+   host does not offer `/op`, try `!help` with cheats enabled. If the bot
+   still lacks permission, use the dedicated server instructions above.
+   After granting OP, retry `!build` without restarting the bot.
 
 4. Build with `!build ...`. If you see a Microsoft authentication error, verify
    that the account owns Java Edition and retry with a fresh device code.

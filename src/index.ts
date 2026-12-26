@@ -121,7 +121,8 @@ export function parseArgs(argv: string[]): CliOptions {
     terrain: true,
   };
   const commands = new Set(['dry-run', 'model', 'inventory', 'info']);
-  let index = 0;
+  // pnpm forwards the script separator, while npm consumes it.
+  let index = argv[0] === '--' ? 1 : 0;
   while (index < argv.length) {
     const arg = argv[index]!;
     if (arg === '--help' || arg === '-h') {
@@ -144,7 +145,7 @@ export function parseArgs(argv: string[]): CliOptions {
       index++;
       continue;
     }
-    if (arg.startsWith('--')) {
+    if (arg === '-c' || arg.startsWith('--')) {
       const [name, inline] = arg.split('=', 2);
       const flag = name!;
       const read = (): string => {
@@ -154,6 +155,7 @@ export function parseArgs(argv: string[]): CliOptions {
         return value;
       };
       switch (flag) {
+        case '-c':
         case '--config':
           options.config = read();
           break;

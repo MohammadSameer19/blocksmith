@@ -2,7 +2,14 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: ['node_modules/**', 'dist/**', 'coverage/**', '.blocksmith/**', 'eval/results/**'],
+    ignores: [
+      'node_modules/**',
+      'dist/**',
+      'coverage/**',
+      '.blocksmith/**',
+      'eval/results/**',
+      'tmp/**',
+    ],
   },
   ...tseslint.configs.recommended,
   {
