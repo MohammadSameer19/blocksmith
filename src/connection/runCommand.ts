@@ -23,7 +23,7 @@ export const SUCCESS_PATTERNS: RegExp[] = [
   /Successfully/i,
   /Changed the block/i,
   /Removed \d+ items?/i,
-  /Gamerule \w+ is (?:now )?set to/i,
+  /Gamerule [\w:]+ is (?:(?:now|currently) )?set to/i,
   /has the following (?:entity|block)? ?data/i,
   /Forceload added/i,
   /Forceload removed/i,

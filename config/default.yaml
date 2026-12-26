@@ -9,7 +9,10 @@ connection:
   port: 25565
   username: BlockSmith
   auth: offline # offline | microsoft
-  version: auto # auto, or pin e.g. "1.20.4"
+  version: auto # Java server release, e.g. "26.4.1"
+  transport: direct # direct | viaproxy | viabackwards
+  proxyPort: 25568 # ViaProxy loopback listener, separate from the game port
+  proxyAccount: 0 # Microsoft account index in the ViaProxy GUI
   reconnect: true
   reconnectBaseDelayMs: 1000
   reconnectMaxDelayMs: 60000

@@ -37,13 +37,107 @@ validated, voxelized, linted, compiled and executed by deterministic code.
 - **Works with TLauncher and the official launcher** in LAN worlds, and with
   dedicated Java servers. Java Edition only.
 
+## Interactive installation
+
+In a checkout with Node.js 22+ and pnpm 9+ installed, run:
+
+```powershell
+node setup.mjs
+```
+
+This checks the tools, installs missing project dependencies from the lockfile,
+builds the CLI and opens a five-step wizard. Use `node setup.mjs --install`
+to repeat dependency installation after a lockfile change. To rerun just
+the wizard after building, use `node dist/index.js setup`.
+
+1. Choose Docker, official LAN, TLauncher LAN or a dedicated Java server.
+   For LAN, enable cheats and enter the port Minecraft displays.
+2. Select the login accepted by the server. Microsoft login requires a
+   separate Java account. Offline mode is for trusted private servers.
+3. Pick a model or use templates. Set cloud keys in your shell before
+   starting the bot. See [NVIDIA NIM setup](#nvidia-nim-setup).
+4. Enter your **player** name for the allowlist and choose terrain and
+   inventory settings. The wizard defaults to keeping terrain.
+5. Review and save, check connectivity, or start immediately. Type
+   `/quit` to cancel. Replacing the profile creates a timestamped backup.
+
+The wizard writes `.blocksmith/local.yaml`, ignored by Git. Microsoft
+profiles include the login email. Keep the file and backups private.
+The installer does not install Minecraft, accept the Minecraft EULA,
+start Docker, or download model weights.
+
+```powershell
+pnpm.cmd run doctor               # check Java status, routing and provider availability
+pnpm.cmd run play                 # launch with the saved profile
+pnpm.cmd run play --port 54321    # override a changed LAN port
+```
+
+The status check does not log in or verify OP. After the bot joins, grant
+it OP where required, then try `!help`, `!build a cottage` and `!confirm`.
+The existing `pnpm dev` command still uses `config/default.yaml` unless
+you pass `-c .blocksmith/local.yaml` or set `BLOCKSMITH_CONFIG`.
+
+### Java compatibility
+
+The official launcher and TLauncher can both use the same Java server.
+Keep your game on the server's version. Only the bot uses translation.
+
+| Java server | Bot connection |
+| --- | --- |
+| 1.20.4 | Direct, recommended for a first build |
+| Other supported Mineflayer releases through 26.1 | Direct, experimental |
+| 26.2, 26.3, 26.4, 26.4.1 | Experimental translation to a 26.1 client with [ViaProxy 3.5.1](https://github.com/ViaVersion/ViaProxy/releases/tag/v3.5.1) or server-side ViaVersion + ViaBackwards |
+
+**For 26.2 through 26.4.1**, open a LAN world with cheats or start your
+dedicated server. Install Java 21+ for local translation. Set `JAVA_HOME`
+to the JDK directory if necessary.
+
+1. Run `node setup.mjs`. Select the LAN launcher or dedicated server.
+   Enter the actual server host and port. Type `auto` at the version
+   prompt to probe the server or enter its exact release manually.
+2. Select **ViaProxy** for vanilla LAN or servers without translation.
+   Use **ViaBackwards** only if the server already has compatible versions of
+   [ViaVersion](https://github.com/ViaVersion/ViaVersion/releases) and
+   [ViaBackwards](https://github.com/ViaVersion/ViaBackwards/releases).
+3. Select the authentication required by the server. Use the bot's in-game
+   name for ViaProxy. Choose **Save profile**.
+4. For ViaProxy, run `pnpm.cmd run compat install`. This downloads the
+   pinned JAR and checks its SHA-256 before execution. Microsoft users
+   also run `pnpm.cmd run compat account`, add a separate licensed bot
+   account under **Accounts**, then close the window. The first account
+   has index 0. Do not start the GUI proxy manually. Offline mode is only
+   for private servers that accept offline players.
+5. Run `pnpm.cmd run doctor` and `pnpm.cmd run play`. BlockSmith starts
+   and stops its local proxy automatically. Join the original game port
+   as your player. Grant the bot OP, then try `!help` and `!build a cottage`.
+
+The local proxy listens on `127.0.0.1:25568` without local authentication.
+Only use it on a trusted computer. Other local processes can use the selected
+account while the proxy is running. Never forward that port. Keep the
+`.blocksmith/viaproxy` account files private.
+
+Translation limits block selection, item recognition and undo snapshots to
+the 26.1 registry. New blocks may appear as substitutes. Test on a copy
+of the world and avoid placing builds over newer blocks or containers.
+Never open a newer save in an older game.
+
+| Command | Purpose |
+| --- | --- |
+| `pnpm run compat` | List installed dependencies and translation routes |
+| `pnpm run compat updates` | Compare installed protocol packages with npm |
+| `pnpm run compat detect --host 127.0.0.1 --port 54321` | Detect the advertised Java protocol |
+| `pnpm run test:compat` | Exercise a real ViaProxy and Mineflayer against local status and offline login fixtures for all four releases |
+
+The compatibility test ends before world configuration. It does not exercise
+Microsoft authentication, server plugins or in-world building.
+
 ## Requirements
 
 | Requirement               | Notes                                                                                              |
 | ------------------------- | -------------------------------------------------------------------------------------------------- |
 | Minecraft Java Edition    | Tested with 1.20.4; Mineflayer auto-detects the protocol.                                          |
-| Node.js 20+               | `node --version`                                                                                   |
-| pnpm 9+                   | `corepack enable` then `pnpm --version`                                                            |
+| Node.js 22+               | `node --version`                                                                                   |
+| pnpm 9+                   | `npm install -g pnpm@10` then `pnpm --version`                                                      |
 | A bot identity            | Offline username (LAN/offline server) or a Microsoft account that owns Java Edition.               |
 | Operator/cheats           | The bot needs OP to run `/fill`, `/setblock`, `/gamerule`, `/forceload`, `/data get` and `/clear`. |
 | Ollama (optional)         | Recommended for real prompts. Without it, deterministic templates are used.                        |
@@ -112,9 +206,9 @@ Wait for the preview, then `!confirm`. Use `!undo` to revert.
 
 ### Windows first run
 
-Use a **new Java 1.20.4 test world**. The locked libraries lack protocol
-data for 26.2 and 26.3. Passing `--version 1.20.4` cannot convert a newer
-server. Keep newer saves separate and never open them with an older client.
+For the bundled Docker server use a **new Java 1.20.4 test world**.
+For Java 26.2 through 26.4.1 follow [Java compatibility](#java-compatibility).
+Keep newer saves separate and never open them with an older client.
 
 In PowerShell, from the project directory, check the installation without
 connecting to Minecraft:

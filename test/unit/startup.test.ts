@@ -102,3 +102,42 @@ it('uses the spawned profile for OP instructions and retries after an OP grant',
   expect(generate).toHaveBeenCalledOnce();
   await gateway.stop();
 });
+it('routes Microsoft login through the proxy account and closes the local listener', async () => {
+  const proxy = await import('../../src/connection/viaproxy.js');
+  const stop = vi.fn();
+  const start = vi.spyOn(proxy, 'startProxy').mockResolvedValue({
+    child: new EventEmitter(),
+    stop,
+  } as unknown as Awaited<ReturnType<typeof proxy.startProxy>>);
+  const connection = {
+    ...defaultConfig.connection,
+    version: '26.4.1',
+    transport: 'viaproxy' as const,
+    auth: 'microsoft' as const,
+    proxyAccount: 1,
+    host: 'server.example.org',
+  };
+  const gateway = new MineflayerGateway({ connection });
+  const bot = Object.assign(new EventEmitter(), {
+    username: 'BlockSmith',
+    waitForChunksToLoad: vi.fn(),
+    end: vi.fn(),
+  });
+  vi.mocked(createBot).mockImplementationOnce(() => {
+    queueMicrotask(() => bot.emit('spawn'));
+    return bot as unknown as ReturnType<typeof createBot>;
+  });
+  await gateway.start();
+  expect(start).toHaveBeenCalledWith(connection, '26.4.1');
+  expect(createBot).toHaveBeenLastCalledWith(
+    expect.objectContaining({
+      host: '127.0.0.1',
+      port: 25568,
+      version: '26.1',
+      auth: 'offline',
+      username: 'BlockSmith',
+    }),
+  );
+  await gateway.stop();
+  expect(stop).toHaveBeenCalledOnce();
+});

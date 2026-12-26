@@ -6,7 +6,7 @@ import type { CommandRunner } from './types.js';
 export const GUARDED_GAMERULES = ['sendCommandFeedback', 'logAdminCommands'] as const;
 export type GuardedGamerule = (typeof GUARDED_GAMERULES)[number];
 
-const GAMERULE_RESPONSE = /Gamerule\s+(\w+)\s+is\s+currently\s+set\s+to:\s*(true|false)/i;
+const GAMERULE_RESPONSE = /Gamerule\s+([\w:]+)\s+is\s+currently\s+set\s+to:\s*(true|false)/i;
 const PERMISSION_FAILURE =
   /do not have permission|Unknown or incomplete command|not allowed|permission/i;
 

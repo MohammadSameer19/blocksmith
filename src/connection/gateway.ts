@@ -11,6 +11,8 @@ import type { ChatEvent, Gateway, PlayerSnapshot } from './types.js';
 import { gameModeFromNumber, resolvePlayerInfo } from './playerInfo.js';
 import { commandRoundTrip, type RoundTrip } from './runCommand.js';
 import { parseGameruleValue } from '../executor/gamerules.js';
+import { planConnection, serverCommand } from './compatibility.js';
+import { startProxy } from './viaproxy.js';
 
 export interface MineflayerGatewayOptions {
   connection: ConnectionConfig;
@@ -32,6 +34,7 @@ export class MineflayerGateway implements Gateway {
   private readonly connection: ConnectionConfig;
   private readonly logger: Logger | undefined;
   private bot: Bot | null = null;
+  private proxy?: Awaited<ReturnType<typeof startProxy>>;
   private stopping = false;
   private spawnResolve: (() => void) | null = null;
   private reconnectTimer: NodeJS.Timeout | undefined;
@@ -66,11 +69,18 @@ export class MineflayerGateway implements Gateway {
 
   async start(): Promise<void> {
     this.stopping = false;
-    await this.connectOnce();
+    try {
+      await this.connectOnce();
+    } catch (error) {
+      await this.stop();
+      throw error;
+    }
   }
 
   async stop(): Promise<void> {
     this.stopping = true;
+    this.proxy?.stop();
+    this.proxy = undefined;
     if (this.reconnectTimer) clearTimeout(this.reconnectTimer);
     const bot = this.bot;
     this.bot = null;
@@ -84,18 +94,30 @@ export class MineflayerGateway implements Gateway {
   }
 
   private async connectOnce(): Promise<void> {
+    const c = this.connection;
+    const plan = c.version !== 'auto' || c.transport !== 'direct' ? planConnection(c) : undefined;
+    const local = c.transport === 'viaproxy';
+    if (local && !this.proxy) {
+      const proxy = await startProxy(c, c.version);
+      if (this.stopping) {
+        proxy.stop();
+        return;
+      }
+      this.proxy = proxy;
+      proxy.child.once('exit', () => {
+        if (this.proxy === proxy) this.proxy = undefined;
+      });
+    }
     const options: Record<string, unknown> = {
-      host: this.connection.host,
-      port: this.connection.port,
+      host: local ? '127.0.0.1' : c.host,
+      port: local ? c.proxyPort : c.port,
       username: this.connection.username,
-      auth: this.connection.auth,
+      auth: local ? 'offline' : c.auth,
       chatLengthLimit: 250,
     };
-    if (this.connection.version && this.connection.version !== 'auto') {
-      options.version = this.connection.version;
-    }
+    if (plan) options.version = plan.client;
     this.logger?.info(
-      { host: this.connection.host, port: this.connection.port, username: this.username },
+      { host: c.host, port: c.port, username: this.username, ...plan },
       'Connecting to Minecraft',
     );
     const bot = createBot(options as unknown as Parameters<typeof createBot>[0]);
@@ -212,6 +234,8 @@ export class MineflayerGateway implements Gateway {
   private scheduleReconnect(): void {
     if (this.stopping) return;
     if (!this.connection.reconnect) {
+      this.proxy?.stop();
+      this.proxy = undefined;
       this.logger?.warn('Reconnect is disabled; the bot will stay offline');
       return;
     }
@@ -238,7 +262,12 @@ export class MineflayerGateway implements Gateway {
         if (!bot) throw new Error('The bot is not connected');
         const text = command.startsWith('/') ? command : `/${command}`;
         this.lastRunAt = Date.now();
-        bot.chat(text);
+        bot.chat(
+          serverCommand(
+            text,
+            this.connection.version === 'auto' ? (bot.version ?? '') : this.connection.version,
+          ),
+        );
       },
       subscribe: (handler) => {
         this.messageSubscribers.add(handler);

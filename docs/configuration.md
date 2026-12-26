@@ -39,15 +39,25 @@ the defaults, and finally validated.
 | ---------------------- | ------------------------ | ------------ | ----------------------------------------------------------------------------------------- |
 | `host`                 | string                   | `localhost`  | Server hostname or IP.                                                                    |
 | `port`                 | integer 1–65535          | `25565`      | Server port. LAN worlds use a random port each time.                                      |
-| `username`             | string                   | `BlockSmith` | Bot player name. With Microsoft auth this is the account email/name.                      |
+| `username`             | string                   | `BlockSmith` | Bot player name. For Microsoft auth outside ViaProxy use the bot account email/name. |
 | `auth`                 | `offline` \| `microsoft` | `offline`    | Offline for LAN/offline servers; Microsoft for licensed online-mode servers.              |
-| `version`              | string                   | `auto`       | Protocol version. `auto` lets Mineflayer detect it; pin e.g. `1.20.4` if detection fails. |
+| `version`              | string                   | `auto`       | Upstream Java server version. Quote numeric releases such as `'26.2'`. Auto requires Java status replies. |
+| `transport` | enum | `direct` | Choose `viaproxy` for local translation or `viabackwards` for a server that already translates. |
+| `proxyPort` | integer 1–65535 | `25568` | Localhost-only ViaProxy listener. Keep `port` set to the game server port. |
+| `proxyAccount` | nonnegative integer | `0` | ViaProxy Microsoft account index, starting at 0. |
 | `reconnect`            | boolean                  | `true`       | Reconnect with backoff after a disconnect.                                                |
 | `reconnectBaseDelayMs` | integer                  | `1000`       | First reconnect delay.                                                                    |
 | `reconnectMaxDelayMs`  | integer                  | `60000`      | Maximum backoff delay.                                                                    |
 
 Microsoft auth uses a device-code flow on first login and caches tokens. The
-bot account must own Minecraft Java Edition.
+bot account must own Minecraft Java Edition. With local ViaProxy, add it
+using `pnpm run compat account` before launching. Only the loopback hop
+uses an offline bot login. ViaProxy handles Microsoft authentication upstream.
+
+For 26.2, 26.3, 26.4 and 26.4.1, set `minecraft.version: '26.1'` in
+translated profiles for offline plan validation. Connected CLI commands
+select the client registry automatically. The local proxy requires a
+trusted computer and Java 21+. See the [setup guide](../README.md#java-compatibility).
 
 ## `chat`
 
@@ -292,6 +302,15 @@ build:
 ```
 
 ## Config precedence
+
+The interactive installer (`node setup.mjs`) writes a separate profile to
+`.blocksmith/local.yaml`. Both `pnpm run play` and `pnpm run doctor` select it
+explicitly. The wizard stores overrides of the built-in defaults, restricts
+chat and administrative actions to the chosen player, and defaults to
+`build.terrain: none`. Custom OpenAI-compatible endpoints use
+`BLOCKSMITH_COMPAT_KEY`. An empty provider chain selects templates only.
+Re-running the wizard backs up the old file before replacing it. Manual
+changes are not merged.
 
 1. Built-in defaults (`src/config/schema.ts`).
 2. YAML file (`config/default.yaml` or `--config`/`BLOCKSMITH_CONFIG`).

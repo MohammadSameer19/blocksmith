@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { BuildPlanSchema, type BuildPlan } from './dsl/schema.js';
@@ -7,6 +8,7 @@ import type { Rotation } from './dsl/constants.js';
 import { loadConfig, ConfigError, type DeepPartial } from './config/index.js';
 import type { BlockSmithConfig } from './config/schema.js';
 import { createRuntime } from './app.js';
+import { compatibilityCommand, prepareConnection } from './compat.js';
 import { buildLlmChain } from './llm/index.js';
 import { Architect } from './agents/architect.js';
 import { dryRunPlan } from './executor/dryrun.js';
@@ -22,6 +24,9 @@ const USAGE = `BlockSmith - chat-driven Minecraft build agent
 
 Usage:
   blocksmith [options]                     Connect and run the build bot
+  blocksmith setup                         Configure a private local profile
+  blocksmith doctor [options]              Check the server port and model providers
+  blocksmith compat [list|detect|updates|install|account]  Manage Java compatibility
   blocksmith dry-run <plan.json> [options] Compile a plan to a command script
   blocksmith model [options]               Show the LLM provider chain
   blocksmith inventory <player> [options]  Connect and print a player's inventory
@@ -120,7 +125,7 @@ export function parseArgs(argv: string[]): CliOptions {
     help: false,
     terrain: true,
   };
-  const commands = new Set(['dry-run', 'model', 'inventory', 'info']);
+  const commands = new Set(['compat', 'setup', 'doctor', 'dry-run', 'model', 'inventory', 'info']);
   // pnpm forwards the script separator, while npm consumes it.
   let index = argv[0] === '--' ? 1 : 0;
   while (index < argv.length) {
@@ -370,7 +375,7 @@ async function runModel(config: BlockSmithConfig, options: CliOptions): Promise<
 }
 
 async function runInventory(player: string, options: CliOptions): Promise<number> {
-  const config = await loadConfigForCli(options);
+  const config = await prepareConnection(await loadConfigForCli(options));
   const runtime = createRuntime({ config });
   try {
     await runtime.start();
@@ -401,7 +406,7 @@ async function runInventory(player: string, options: CliOptions): Promise<number
 }
 
 async function runInfo(player: string, options: CliOptions): Promise<number> {
-  const config = await loadConfigForCli(options);
+  const config = await prepareConnection(await loadConfigForCli(options));
   const runtime = createRuntime({ config });
   try {
     await runtime.start();
@@ -422,11 +427,14 @@ async function runInfo(player: string, options: CliOptions): Promise<number> {
 
 async function loadConfigForCli(options: CliOptions): Promise<BlockSmithConfig> {
   const configPath = options.config ?? process.env.BLOCKSMITH_CONFIG ?? 'config/default.yaml';
+  if (configPath === '.blocksmith/local.yaml' && !existsSync(configPath)) {
+    throw new Error('No local profile found. Run node setup.mjs to create one.');
+  }
   return loadConfig({ configPath, overrides: configOverrides(options) });
 }
 
 async function runBot(options: CliOptions): Promise<number> {
-  const config = await loadConfigForCli(options);
+  const config = await prepareConnection(await loadConfigForCli(options));
   const runtime = createRuntime({ config });
   const { logger } = runtime;
   let stopping = false;
@@ -441,7 +449,12 @@ async function runBot(options: CliOptions): Promise<number> {
   };
   process.on('SIGINT', () => void shutdown('SIGINT'));
   process.on('SIGTERM', () => void shutdown('SIGTERM'));
-  await runtime.start();
+  try {
+    await runtime.start();
+  } catch (error) {
+    await runtime.stop();
+    throw error;
+  }
   logger.info(
     `BlockSmith is ready. Try "${config.chat.prefix}help" in chat. Press Ctrl+C to stop.`,
   );
@@ -462,6 +475,30 @@ async function main(argv: string[]): Promise<number> {
   }
   try {
     switch (options.command) {
+      case 'compat':
+        await compatibilityCommand(options.positionals, await loadConfigForCli(options));
+        return 0;
+      case 'setup': {
+        const { setup, localProfile } = await import('./setup.js');
+        if (
+          options.config ||
+          Object.keys(configOverrides(options)).length ||
+          options.positionals.length
+        )
+          throw new Error(
+            'Run setup without overrides. The wizard manages .blocksmith/local.yaml.',
+          );
+        if (await setup()) return await runBot({ ...options, config: localProfile });
+        return 0;
+      }
+      case 'doctor': {
+        const { diagnose, localProfile } = await import('./setup.js');
+        const config = await loadConfigForCli({
+          ...options,
+          config: options.config ?? process.env.BLOCKSMITH_CONFIG ?? localProfile,
+        });
+        return (await diagnose(config)) ? 0 : 1;
+      }
       case 'dry-run': {
         const configPath = options.config ?? process.env.BLOCKSMITH_CONFIG ?? 'config/default.yaml';
         const config = await loadConfig({ configPath, overrides: configOverrides(options) });
